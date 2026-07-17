@@ -1,0 +1,33 @@
+---
+import BaseLayout from "./BaseLayout.astro";
+
+interface Props {
+  title: string;
+  description?: string;
+  hero?: string;
+  type?: "website" | "article";
+  publishedTime?: Date;
+  modifiedTime?: Date;
+}
+
+const { title, description = "", hero, type = "website", publishedTime, modifiedTime } = Astro.props;
+---
+
+<BaseLayout
+  title={`${title} · Sakurairo`}
+  description={description}
+  image={hero}
+  type={type}
+  publishedTime={publishedTime}
+  modifiedTime={modifiedTime}
+>
+  <div class="page-hero" style={hero ? `--page-cover:url('${hero}')` : undefined}>
+    <div>
+      <h1>{title}</h1>
+      {description && <p>{description}</p>}
+    </div>
+  </div>
+  <main class="content-shell">
+    <slot />
+  </main>
+</BaseLayout>

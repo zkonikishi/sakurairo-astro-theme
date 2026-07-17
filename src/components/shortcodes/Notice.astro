@@ -1,0 +1,5 @@
+---
+interface Props { type?: "info" | "success" | "warning" | "danger"; title?: string }
+const { type = "info", title } = Astro.props;
+---
+<aside class:list={["iro-notice", `iro-notice-${type}`]} role={type === "danger" ? "alert" : "note"}>{title && <b>{title}</b>}<div><slot /></div></aside>

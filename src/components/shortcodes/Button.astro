@@ -1,0 +1,5 @@
+---
+interface Props { href: string; variant?: "primary" | "soft" | "outline"; external?: boolean }
+const { href, variant = "primary", external = /^https?:\/\//.test(href) } = Astro.props;
+---
+<a class:list={["iro-button", `iro-button-${variant}`]} href={href} target={external ? "_blank" : undefined} rel={external ? "noreferrer" : undefined}><slot /></a>

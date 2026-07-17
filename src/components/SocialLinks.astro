@@ -1,0 +1,45 @@
+---
+interface SocialItem {
+  label: string;
+  href: string;
+  icon?: string;
+}
+
+interface Props {
+  items: readonly SocialItem[];
+  variant?: "hero" | "widget";
+}
+
+const { items, variant = "hero" } = Astro.props;
+const iconText: Record<string, string> = {
+  github: "GH",
+  rss: "RSS",
+  email: "@",
+  bilibili: "B",
+  youtube: "▶",
+  x: "X",
+  link: "↗",
+};
+---
+
+<ul class:list={["social-links", `social-links--${variant}`]} aria-label="社交链接">
+  {items.map((item) => {
+    const external = /^https?:\/\//.test(item.href);
+    const glyph = iconText[item.icon ?? "link"] ?? item.label.slice(0, 2).toUpperCase();
+
+    return (
+      <li>
+        <a
+          href={item.href}
+          aria-label={item.label}
+          title={item.label}
+          target={external ? "_blank" : undefined}
+          rel={external ? "noreferrer" : undefined}
+        >
+          <span aria-hidden="true">{glyph}</span>
+          <em>{item.label}</em>
+        </a>
+      </li>
+    );
+  })}
+</ul>

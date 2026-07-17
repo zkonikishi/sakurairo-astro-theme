@@ -1,0 +1,23 @@
+---
+import { getCollection } from "astro:content";
+import ContentLayout from "../../layouts/ContentLayout.astro";
+import PostCard from "../../components/PostCard.astro";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog", ({ data }) => !data.draft);
+  const notes = await getCollection("shuoshuo", ({ data }) => !data.draft);
+  return [...new Set([...posts.flatMap((post) => post.data.tags), ...notes.flatMap((note) => note.data.tags)])].map((tag) => ({
+    params: { tag },
+    props: { tag, posts: posts.filter((post) => post.data.tags.includes(tag)), notes: notes.filter((note) => note.data.tags.includes(tag)) },
+  }));
+}
+
+const { tag, posts, notes } = Astro.props;
+---
+
+<ContentLayout title={`标签：${tag}`}>
+  <div class="post-list">
+    {posts.map((post: any, index: number) => <PostCard post={post} index={index} />)}
+  </div>
+  {notes.length > 0 && <section class="tagged-shuoshuo"><h2>相关说说</h2>{notes.map((note: any) => <a href="/shuoshuo"><time>{note.data.date.toLocaleDateString("zh-CN")}</time><p>{note.body}</p></a>)}</section>}
+</ContentLayout>

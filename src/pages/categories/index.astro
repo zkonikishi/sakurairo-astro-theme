@@ -1,0 +1,21 @@
+---
+import { getCollection } from "astro:content";
+import ContentLayout from "../../layouts/ContentLayout.astro";
+
+const posts = await getCollection("blog", ({ data }) => !data.draft);
+const counts = posts.reduce((map, post) => {
+  map.set(post.data.category, (map.get(post.data.category) || 0) + 1);
+  return map;
+}, new Map<string, number>());
+---
+
+<ContentLayout title="文章分类">
+  <div class="taxonomy-cloud">
+    {[...counts].map(([name, count]) => (
+      <a href={`/categories/${encodeURIComponent(name)}`}>
+        <b>{name}</b>
+        <span>{count}</span>
+      </a>
+    ))}
+  </div>
+</ContentLayout>

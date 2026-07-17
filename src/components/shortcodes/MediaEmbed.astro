@@ -1,0 +1,6 @@
+---
+interface Props { src: string; title: string; ratio?: "16:9" | "4:3" | "1:1" }
+const { src, title, ratio = "16:9" } = Astro.props;
+const external = /^https?:\/\//.test(src);
+---
+<div class="iro-media" style={`--media-ratio:${ratio.replace(":", "/")}`}>{external ? <iframe src={src} title={title} loading="lazy" allowfullscreen></iframe> : <video src={src} controls preload="metadata" aria-label={title}></video>}</div>

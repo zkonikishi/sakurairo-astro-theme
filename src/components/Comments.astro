@@ -1,0 +1,113 @@
+---
+import { theme } from "../site.config";
+
+interface Props {
+  title?: string;
+}
+
+const { title = theme.comments.title } = Astro.props;
+const comments = [
+  {
+    author: "Mashiro",
+    date: "2026-07-17",
+    content: "静态移植也可以保留评论区的仪式感，后面接入评论系统时就能直接替换这里。",
+  },
+  {
+    author: "Sakurairo",
+    date: "2026-07-16",
+    content: "这里对应原主题的评论模板、回复区域和表情入口。",
+  },
+];
+---
+
+{theme.comments.provider !== "none" && (
+  <section class="comments-box sakurairo-comments" aria-labelledby="comments-title" data-provider={theme.comments.provider}>
+    <header>
+      <span>Comments</span>
+      <h2 id="comments-title">{title}</h2>
+      <p>{theme.comments.intro}</p>
+    </header>
+
+    {theme.comments.provider === "static" ? (
+      <>
+        <div class="comment-list">
+          {comments.map((comment, index) => (
+            <article>
+              <div class="comment-avatar">{comment.author.slice(0, 1)}</div>
+              <div class="comment-body">
+                <div class="comment-meta">
+                  <b>{comment.author}</b>
+                  <time>{comment.date}</time>
+                  <span>#{index + 1}</span>
+                </div>
+                <p>{comment.content}</p>
+                <button type="button">回复</button>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <form class="comment-form">
+          <div class="comment-form-row">
+            <input type="text" placeholder="昵称" aria-label="昵称" />
+            <input type="email" placeholder="邮箱" aria-label="邮箱" />
+            <input type="url" placeholder="网址" aria-label="网址" />
+          </div>
+          <textarea placeholder="写点什么吧…" aria-label="评论内容"></textarea>
+          <div class="comment-tools">
+            <span>表情 · 图片 · Markdown</span>
+            <button type="button">发送评论</button>
+          </div>
+        </form>
+      </>
+    ) : theme.comments.provider === "giscus" && theme.comments.giscus.repo && theme.comments.giscus.repoId ? (
+      <div class="comment-provider comment-provider-giscus">
+        <script
+          is:inline
+          src="https://giscus.app/client.js"
+          data-repo={theme.comments.giscus.repo}
+          data-repo-id={theme.comments.giscus.repoId}
+          data-category={theme.comments.giscus.category}
+          data-category-id={theme.comments.giscus.categoryId}
+          data-mapping={theme.comments.giscus.mapping}
+          data-strict="0"
+          data-reactions-enabled={theme.comments.giscus.reactionsEnabled ? "1" : "0"}
+          data-emit-metadata="0"
+          data-input-position="bottom"
+          data-theme="preferred_color_scheme"
+          data-lang={theme.language}
+          crossorigin="anonymous"
+          async
+        ></script>
+      </div>
+    ) : theme.comments.provider === "waline" && theme.comments.waline.serverURL ? (
+      <div class="comment-provider"><div id="waline"></div></div>
+    ) : theme.comments.provider === "twikoo" && theme.comments.twikoo.envId ? (
+      <div class="comment-provider"><div id="twikoo"></div></div>
+    ) : (
+      <div class="comment-provider-placeholder">
+        <b>{theme.comments.provider}</b>
+        <p>评论适配器已经就绪，请在主题配置中填写该服务所需的公开参数。</p>
+      </div>
+    )}
+  </section>
+)}
+
+{theme.comments.provider === "waline" && theme.comments.waline.serverURL && (
+  <>
+    <link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css" />
+    <script is:inline type="module" define:vars={{ serverURL: theme.comments.waline.serverURL }}>
+      import { init } from "https://unpkg.com/@waline/client@v3/dist/waline.js";
+      init({ el: "#waline", serverURL, dark: "html[data-theme='dark']" });
+    </script>
+  </>
+)}
+
+{theme.comments.provider === "twikoo" && theme.comments.twikoo.envId && (
+  <>
+    <script is:inline src="https://cdn.jsdelivr.net/npm/twikoo@1.7.14/dist/twikoo.min.js"></script>
+    <script is:inline define:vars={{ envId: theme.comments.twikoo.envId }}>
+      window.twikoo?.init({ envId, el: "#twikoo", path: location.pathname, lang: "zh-CN" });
+    </script>
+  </>
+)}

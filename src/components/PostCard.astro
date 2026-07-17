@@ -1,0 +1,39 @@
+---
+import { theme } from "../site.config";
+
+interface Props {
+  post: any;
+  index?: number;
+}
+
+const { post, index = 0 } = Astro.props;
+const data = post.data;
+const href = `/posts/${post.id.replace(/\.(md|mdx)$/, "")}`;
+const direction = theme.cardStyle === "alternate" ? (index % 2 ? "right" : "left") : theme.cardStyle === "image-right" ? "right" : "left";
+---
+
+<article
+  class:list={["post-card", "sakurairo-thumb", direction, `post-design-${theme.postListDesign}`, data.sticky ? "is-sticky" : "", theme.pagination === "load-more" && index >= theme.postsPerPage ? "post-page-hidden" : ""]}
+  data-post-index={index}
+>
+  <a class="post-cover" href={href} style={data.cover ? `background-image:url('${data.cover}')` : undefined}>
+    <span>{data.sticky ? "置顶" : data.category}</span>
+  </a>
+  <div class="post-copy">
+    <p class="post-meta">
+      <time datetime={data.date.toISOString()}>{data.date.toLocaleDateString("zh-CN")}</time>
+      <span>{data.author}</span>
+      <a href={`/categories/${encodeURIComponent(data.category)}`}>{data.category}</a>
+    </p>
+    <h2><a href={href}>{data.title}</a></h2>
+    <p>{data.description}</p>
+    <div class="post-census">
+      <span>阅读 · 静态</span>
+      <span>评论 · 预留</span>
+    </div>
+    <div class="post-bottom">
+      <div>{data.tags.map((tag: string) => <a href={`/tags/${encodeURIComponent(tag)}`}>#{tag}</a>)}</div>
+      <a class="read-more" href={href}>阅读全文 →</a>
+    </div>
+  </div>
+</article>

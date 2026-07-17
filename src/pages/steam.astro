@@ -1,0 +1,30 @@
+---
+import ContentLayout from "../layouts/ContentLayout.astro";
+import { games } from "../data/media";
+---
+
+<ContentLayout title="Steam 游戏库" description="Steam Web API 的静态迁移页">
+  <section class="sakurairo-user-panel steam-panel">
+    <div>
+      <span>Steam</span>
+      <h2>游戏时间胶囊</h2>
+      <p>这里对应 Sakurairo 原主题的 Steam 页面。当前是静态样例，后续可在构建时拉取 Steam Web API。</p>
+    </div>
+    <div class="panel-stats">
+      <b><span>{games.length}</span>游戏</b>
+      <b><span>264h</span>总时长</b>
+      <b><span>4</span>分类</b>
+    </div>
+  </section>
+
+  <div class="steam-library">
+    {games.map((game) => (
+      <article>
+        <span>{game.status}</span>
+        <h2>{game.title}</h2>
+        <p>{game.tag}</p>
+        <b>{game.hours}</b>
+      </article>
+    ))}
+  </div>
+</ContentLayout>

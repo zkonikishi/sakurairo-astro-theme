@@ -1,0 +1,41 @@
+---
+import ContentLayout from "../layouts/ContentLayout.astro";
+
+const links = [
+  {
+    title: "Sakurairo",
+    url: "https://github.com/mirai-mamori/Sakurairo",
+    description: "WordPress 原主题",
+    avatar: "S",
+  },
+  {
+    title: "Astro",
+    url: "https://astro.build",
+    description: "Content-driven websites framework",
+    avatar: "A",
+  },
+  {
+    title: "AMOEI",
+    url: "/",
+    description: "站点主人与主题迁移记录",
+    avatar: "M",
+  },
+];
+---
+
+<ContentLayout title="友情链接" description="像 Sakurairo 一样，给朋友留一扇小窗。">
+  <div class="links-intro">
+    <p>欢迎交换友链。建议提供站点名称、地址、简介和头像。</p>
+  </div>
+  <div class="link-grid sakurairo-links">
+    {links.map((link) => (
+      <a href={link.url}>
+        <span>{link.avatar}</span>
+        <div>
+          <h2>{link.title}</h2>
+          <p>{link.description}</p>
+        </div>
+      </a>
+    ))}
+  </div>
+</ContentLayout>

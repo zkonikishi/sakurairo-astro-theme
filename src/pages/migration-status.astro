@@ -1,0 +1,47 @@
+---
+import ContentLayout from "../layouts/ContentLayout.astro";
+
+const completed = [
+  "首页封面、文字 Logo、打字签名、随机封面、封面取色、波浪和下滑提示",
+  "博客、独立页面、说说内容集合，以及归档、分类、标签和作者路由",
+  "文章三种列表样式、加载更多、信息胶囊、首页说说条和侧栏组件",
+  "文章目录、元信息、版权、打赏、代码复制、图片灯箱和相邻文章卡片",
+  "Giscus、Waline、Twikoo 评论适配，以及原生音频与 Meting/APlayer 适配",
+  "Bangumi、Bilibili 收藏、关注视频、Steam 页面与统一类型数据层",
+  "樱花、粒子、加载幕、深色模式、阅读进度、浮动工具和响应式导航",
+  "SEO、Open Graph、RSS、robots、sitemap、语言替代链接与自动链接验证",
+  "完整主题配置参考、GitHub 构建流程、贡献指南和 1.0 发布检查文档",
+];
+
+const adapters = [
+  { name: "评论服务", status: "可配置", detail: "填写公开的 Giscus、Waline 或 Twikoo 参数即可启用。" },
+  { name: "音乐服务", status: "可配置", detail: "支持本地或远程音频列表，也支持 MetingJS 歌单。" },
+  { name: "媒体数据", status: "可替换", detail: "示例数据与页面解耦，可替换为构建期导出的公开 JSON。" },
+  { name: "站点地址", status: "环境变量", detail: "PUBLIC_SITE_URL 控制 canonical、分享卡、RSS 和 sitemap。" },
+];
+
+const remaining = [
+  "创建 GitHub 仓库后补入仓库地址与在线演示地址",
+  "正式部署时在托管环境设置 PUBLIC_SITE_URL",
+  "按实际站点需要替换示例内容与可选第三方服务参数",
+];
+
+const scope = [
+  "本项目迁移 Sakurairo 主题的用户可见能力，并提供 Astro 静态站等价实现",
+  "不复制 WordPress、PHP、Kirki、定时任务或服务器端管理后台",
+  "不修改 Minecraft Java 插件、服务器 JAR、活动配置，也不启动或停止服务器",
+  "用户确认之前不执行 GitHub 发布或 Cloudflare 部署",
+];
+---
+
+<ContentLayout title="迁移状态" description="Sakurairo Astro Theme 的完成情况与发布边界">
+  <section class="migration-hero"><span>Migration Status</span><h2>主题迁移与发布准备已经完成</h2><p>这里记录可验证的完成项、需要外部参数才能启用的适配器，以及真正发布时才需要执行的事项。</p></section>
+  <section class="migration-board">
+    <article class="migration-column is-done"><header><span>Implemented</span><h2>已经完成</h2></header><ol>{completed.map((item) => <li>{item}</li>)}</ol></article>
+    <article class="migration-column"><header><span>Adapters</span><h2>可选适配器</h2></header><div class="migration-shells">{adapters.map((item) => <section><b>{item.name}</b><em>{item.status}</em><p>{item.detail}</p></section>)}</div></article>
+  </section>
+  <section class="migration-next">
+    <div><span>Publishing</span><h2>发布时再处理</h2><ul>{remaining.map((item) => <li>{item}</li>)}</ul></div>
+    <div><span>Scope</span><h2>迁移边界</h2><ul>{scope.map((item) => <li>{item}</li>)}</ul></div>
+  </section>
+</ContentLayout>

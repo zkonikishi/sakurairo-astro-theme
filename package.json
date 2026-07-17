@@ -1,0 +1,30 @@
+{
+  "name": "sakurairo-astro-theme",
+  "description": "A static-first Astro migration of the Sakurairo WordPress theme.",
+  "type": "module",
+  "version": "1.0.0",
+  "private": false,
+  "license": "GPL-2.0-only",
+  "packageManager": "pnpm@10.13.1",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "validate": "node scripts/validate-dist.mjs",
+    "verify": "pnpm run build && pnpm run validate",
+    "preview": "astro preview",
+    "preview:static": "node scripts/local-preview.mjs",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^7.0.3",
+    "@astrojs/react": "^6.0.1",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "astro": "^7.1.0",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7"
+  }
+}

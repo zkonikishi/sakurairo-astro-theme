@@ -1,0 +1,88 @@
+---
+import { theme } from "../site.config";
+import SocialLinks from "./SocialLinks.astro";
+
+interface Props {
+  posts: any[];
+  shuoshuo?: any[];
+}
+
+const { posts, shuoshuo = [] } = Astro.props;
+const categories = posts.reduce((map: Map<string, number>, post) => {
+  map.set(post.data.category, (map.get(post.data.category) ?? 0) + 1);
+  return map;
+}, new Map<string, number>());
+const tags = posts.reduce((set: Set<string>, post) => {
+  post.data.tags.forEach((tag: string) => set.add(tag));
+  return set;
+}, new Set<string>());
+---
+
+<aside class="site-sidebar" aria-label="侧栏">
+  {theme.widgets.profile && (
+    <section class="widget widget-profile">
+      <img src={theme.avatar} alt="" />
+      <h2>{theme.title}</h2>
+      <p>{theme.subtitle}</p>
+      <SocialLinks items={theme.social} variant="widget" />
+    </section>
+  )}
+
+  {theme.widgets.notice && (
+    <section class="widget widget-notice">
+      <h2>公告</h2>
+      <p>{theme.notice}</p>
+    </section>
+  )}
+
+  {theme.widgets.shuoshuo && shuoshuo.length > 0 && (
+    <section class="widget widget-shuoshuo">
+      <h2>最近说说</h2>
+      <div class="widget-shuoshuo-list">
+        {shuoshuo.slice(0, 3).map((item) => (
+          <a href="/shuoshuo">
+            <span>{item.body.slice(0, 48)}</span>
+            <time>{item.data.date.toLocaleDateString("zh-CN", { month: "2-digit", day: "2-digit" })}</time>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {theme.widgets.latestPosts && (
+    <section class="widget">
+      <h2>最新文章</h2>
+      <div class="widget-posts">
+        {posts.slice(0, 5).map((post) => (
+          <a href={`/posts/${post.id.replace(/\.(md|mdx)$/, "")}`}>
+            <span>{post.data.title}</span>
+            <time>{post.data.date.toLocaleDateString("zh-CN", { month: "2-digit", day: "2-digit" })}</time>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {theme.widgets.categories && (
+    <section class="widget">
+      <h2>分类</h2>
+      <div class="widget-taxonomy">
+        {[...categories].map(([category, count]) => (
+          <a href={`/categories/${encodeURIComponent(category)}`}>
+            <span>{category}</span>
+            <b>{count}</b>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {theme.widgets.tags && (
+    <section class="widget">
+      <h2>标签</h2>
+      <div class="widget-tags">
+        {[...tags].map((tag) => <a href={`/tags/${encodeURIComponent(tag)}`}>#{tag}</a>)}
+      </div>
+    </section>
+  )}
+</aside>

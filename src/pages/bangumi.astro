@@ -1,0 +1,42 @@
+---
+import ContentLayout from "../layouts/ContentLayout.astro";
+import { anime as bangumi } from "../data/media";
+
+const stats = [
+  { label: "看过", value: "2" },
+  { label: "在看", value: "1" },
+  { label: "想看", value: "1" },
+];
+---
+
+<ContentLayout title="追番记录" description="Bangumi / Bilibili / MyAnimeList 的静态迁移页">
+  <section class="sakurairo-user-panel">
+    <div>
+      <span>Bangumi</span>
+      <h2>番剧收藏</h2>
+      <p>这里对应 Sakurairo 原主题的追番页面。当前使用静态示例数据，后续可以接入 Bangumi、Bilibili 或 MyAnimeList 数据源。</p>
+    </div>
+    <div class="panel-stats">
+      {stats.map((item) => (
+        <b><span>{item.value}</span>{item.label}</b>
+      ))}
+    </div>
+  </section>
+
+  <div class="bangumi-grid">
+    {bangumi.map((item) => (
+      <article>
+        <div class="anime-cover">{item.title.slice(0, 1)}</div>
+        <div>
+          <span>{item.status}</span>
+          <h2>{item.title}</h2>
+          <p>{item.note}</p>
+          <div class="anime-meta">
+            <b>{item.progress}</b>
+            <b>评分 {item.score}</b>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+</ContentLayout>

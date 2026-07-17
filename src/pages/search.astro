@@ -1,0 +1,44 @@
+---
+import { getCollection } from "astro:content";
+import ContentLayout from "../layouts/ContentLayout.astro";
+
+const items = (await getCollection("blog", ({ data }) => !data.draft)).map((post) => ({
+  title: post.data.title,
+  description: post.data.description,
+  tags: post.data.tags,
+  category: post.data.category,
+  href: `/posts/${post.id.replace(/\.(md|mdx)$/, "")}`,
+  type: "文章",
+}));
+---
+
+<ContentLayout title="搜索" description="在文章标题、摘要、分类与标签中查找内容">
+  <div class="search-page sakurairo-search">
+    <input id="search" type="search" placeholder="输入关键词…" autocomplete="off" />
+    <p class="search-hint">静态搜索会在浏览器中匹配已生成的文章数据。</p>
+    <div id="results" class="search-results-list"></div>
+  </div>
+</ContentLayout>
+
+<script define:vars={{ items }}>
+  const input = document.querySelector("#search");
+  const results = document.querySelector("#results");
+
+  const render = (matched) => {
+    if (!results) return;
+    results.innerHTML = matched.length
+      ? matched
+          .map((item) => `<a href="${item.href}"><small>${item.type} · ${item.category}</small><b>${item.title}</b><span>${item.description}</span></a>`)
+          .join("")
+      : `<p class="empty-result">没有找到相关内容。</p>`;
+  };
+
+  input?.addEventListener("input", () => {
+    const value = input.value.trim().toLowerCase();
+    if (!value) {
+      if (results) results.innerHTML = "";
+      return;
+    }
+    render(items.filter((item) => [item.title, item.description, item.category, item.tags.join(" ")].join(" ").toLowerCase().includes(value)));
+  });
+</script>

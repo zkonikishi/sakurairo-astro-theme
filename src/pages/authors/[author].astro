@@ -1,0 +1,28 @@
+---
+import { getCollection } from "astro:content";
+import ContentLayout from "../../layouts/ContentLayout.astro";
+import PostCard from "../../components/PostCard.astro";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog", ({ data }) => !data.draft);
+  return [...new Set(posts.map((post) => post.data.author))].map((author) => ({
+    params: { author },
+    props: { author, posts: posts.filter((post) => post.data.author === author) },
+  }));
+}
+
+const { author, posts } = Astro.props;
+---
+
+<ContentLayout title={`作者：${author}`}>
+  <div class="author-card">
+    <img src="/favicon.svg" alt="" />
+    <div>
+      <h2>{author}</h2>
+      <p>共发布 {posts.length} 篇文章</p>
+    </div>
+  </div>
+  <div class="post-list">
+    {posts.map((post: any, index: number) => <PostCard post={post} index={index} />)}
+  </div>
+</ContentLayout>

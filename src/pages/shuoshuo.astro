@@ -1,0 +1,27 @@
+---
+import { getCollection, render } from "astro:content";
+import ContentLayout from "../layouts/ContentLayout.astro";
+
+const notes = (await getCollection("shuoshuo", ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+);
+const rendered = await Promise.all(notes.map(async (note) => ({ note, Content: (await render(note)).Content })));
+---
+
+<ContentLayout title="说说" description="一些轻量的短句、状态和迁移记录">
+  <div class="shuoshuo-timeline">
+    {rendered.map(({ note, Content }) => (
+      <article>
+        <time>{note.data.date.toLocaleDateString("zh-CN")}</time>
+        <div>
+          <span>{note.data.mood}</span>
+          <Content />
+          <footer>
+            {note.data.tags.map((tag) => <a href={`/tags/${encodeURIComponent(tag)}`}>#{tag}</a>)}
+            {note.data.link && <a href={note.data.link}>相关链接</a>}
+          </footer>
+        </div>
+      </article>
+    ))}
+  </div>
+</ContentLayout>

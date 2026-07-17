@@ -1,0 +1,5 @@
+---
+import { theme } from "../site.config";
+const particles = Array.from({ length: theme.effects.particles.count }, (_, index) => ({ left: (index * 37) % 100, top: (index * 61) % 100, size: 2 + (index % 4), delay: (index % 9) * -.7, duration: 7 + (index % 6) }));
+---
+{theme.effects.particles.enabled && <div class="iro-particles" aria-hidden="true" style={`--particle-color:${theme.effects.particles.color}`}>{particles.map((item) => <i style={`left:${item.left}%;top:${item.top}%;width:${item.size}px;height:${item.size}px;animation-delay:${item.delay}s;animation-duration:${item.duration}s`}></i>)}</div>}

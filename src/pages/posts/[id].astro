@@ -1,0 +1,116 @@
+---
+import { getCollection, render } from "astro:content";
+import ContentLayout from "../../layouts/ContentLayout.astro";
+import Comments from "../../components/Comments.astro";
+import PostCopyright from "../../components/PostCopyright.astro";
+import RewardPanel from "../../components/RewardPanel.astro";
+import { theme } from "../../site.config";
+
+export async function getStaticPaths() {
+  const posts = (await getCollection("blog", ({ data }) => !data.draft)).sort(
+    (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+  );
+
+  return posts.map((post, index) => ({
+    params: { id: post.id.replace(/\.(md|mdx)$/, "") },
+    props: {
+      post,
+      newer: posts[index - 1],
+      older: posts[index + 1],
+    },
+  }));
+}
+
+const { post, newer, older } = Astro.props;
+const { Content, headings } = await render(post);
+const postHref = (item: typeof post) => `/posts/${item.id.replace(/\.(md|mdx)$/, "")}`;
+const plainText = post.body
+  .replace(/```[\s\S]*?```/g, "")
+  .replace(/[#>*_[\]()`-]/g, " ")
+  .replace(/\s+/g, " ")
+  .trim();
+const wordCount = plainText.length;
+const readingMinutes = Math.max(1, Math.ceil(wordCount / 420));
+---
+
+<ContentLayout
+  title={post.data.title}
+  description={post.data.description}
+  hero={post.data.cover}
+  type="article"
+  publishedTime={post.data.date}
+  modifiedTime={post.data.modified ?? post.data.date}
+>
+  <article class="entry sakurairo-entry" style={post.data.highlight ? `--article-highlight:${post.data.highlight}` : undefined}>
+    {theme.features.articleMeta && (
+      <header class="entry-kazari">
+        <span class="entry-kazari-mark">✦</span>
+        <div class="entry-info-grid">
+          <span><b>发布</b>{post.data.date.toLocaleDateString("zh-CN")}</span>
+          <span><b>作者</b>{post.data.author}</span>
+          <span><b>分类</b><a href={`/categories/${encodeURIComponent(post.data.category)}`}>{post.data.category}</a></span>
+          <span><b>阅读</b>约 {readingMinutes} 分钟</span>
+          <span><b>字数</b>{wordCount}</span>
+        </div>
+        <div class="entry-tag-row">
+          {post.data.tags.map((tag: string) => <a href={`/tags/${encodeURIComponent(tag)}`}>#{tag}</a>)}
+        </div>
+      </header>
+    )}
+    <Content />
+  </article>
+
+  {theme.features.toc && headings.length > 0 && (
+    <aside class="toc sakurairo-toc">
+      <span>Contents</span>
+      <b>文章目录</b>
+      <nav>
+        {headings.map((h: any) => <a class={`depth-${h.depth}`} href={`#${h.slug}`}>{h.text}</a>)}
+      </nav>
+    </aside>
+  )}
+
+  {theme.features.postCopyright && (
+    <PostCopyright
+      title={post.data.title}
+      author={post.data.author}
+      category={post.data.category}
+      tags={post.data.tags}
+      date={post.data.date}
+    />
+  )}
+
+  <RewardPanel />
+
+  {theme.features.postNavigationCards ? (
+    <nav class="post-neighbor-cards" aria-label="相邻文章">
+      {newer ? (
+        <a href={postHref(newer)} class="neighbor-card newer">
+          <span>上一篇</span>
+          <b>{newer.data.title}</b>
+          <small>{newer.data.description}</small>
+        </a>
+      ) : (
+        <span class="neighbor-card is-empty"><span>上一篇</span><b>已经是最新文章</b><small>春风先到这里。</small></span>
+      )}
+      <a href="/archive" class="neighbor-center">归档</a>
+      {older ? (
+        <a href={postHref(older)} class="neighbor-card older">
+          <span>下一篇</span>
+          <b>{older.data.title}</b>
+          <small>{older.data.description}</small>
+        </a>
+      ) : (
+        <span class="neighbor-card is-empty"><span>下一篇</span><b>已经是最早文章</b><small>书页翻到开头了。</small></span>
+      )}
+    </nav>
+  ) : (
+    <nav class="post-nav post-neighbors">
+      {newer ? <a href={postHref(newer)}>← {newer.data.title}</a> : <span>已经是最新文章</span>}
+      <a href="/archive">返回归档</a>
+      {older ? <a href={postHref(older)}>{older.data.title} →</a> : <span>已经是最早文章</span>}
+    </nav>
+  )}
+
+  {theme.features.comments && <Comments />}
+</ContentLayout>

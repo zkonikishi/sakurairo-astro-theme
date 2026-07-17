@@ -1,0 +1,25 @@
+---
+import { getCollection } from "astro:content";
+import ContentLayout from "../../layouts/ContentLayout.astro";
+
+const posts = await getCollection("blog", ({ data }) => !data.draft);
+const notes = await getCollection("shuoshuo", ({ data }) => !data.draft);
+const counts = [...posts.flatMap((post) => post.data.tags), ...notes.flatMap((note) => note.data.tags)]
+  .reduce((map, tag) => {
+    map.set(tag, (map.get(tag) || 0) + 1);
+    return map;
+  }, new Map<string, number>());
+---
+
+<ContentLayout title="标签云">
+  <div class="tag-cloud">
+    {[...counts].map(([name, count], index) => (
+      <a
+        style={`--size:${1 + Math.min(count, 5) * 0.13}rem;--h:${(index * 47) % 360}`}
+        href={`/tags/${encodeURIComponent(name)}`}
+      >
+        {name}
+      </a>
+    ))}
+  </div>
+</ContentLayout>

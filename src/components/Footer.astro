@@ -1,0 +1,14 @@
+---
+import { theme } from "../site.config";
+---
+
+<footer class:list={["site-footer", `footer-${theme.footer.direction}`, { "footer-has-sakura": theme.footer.sakura }]}>
+  <div class="footer-wave"></div>
+  <div class="footer-inner">
+    <b>{theme.title}</b>
+    <p>{theme.footer.line}</p>
+    {theme.footer.quote && <p class="footer-quote">「{theme.footer.quote}」</p>}
+    {theme.footer.icp && <a href="https://beian.miit.gov.cn/">{theme.footer.icp}</a>}
+    <p class="license">Astro port inspired by Sakurairo · GPL-2.0</p>
+  </div>
+</footer>

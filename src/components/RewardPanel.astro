@@ -1,0 +1,30 @@
+---
+import { theme } from "../site.config";
+---
+
+{theme.features.rewards && theme.rewards.enabled && (
+  <section class="reward-panel" aria-labelledby="reward-title">
+    <button class="reward-toggle" type="button" aria-expanded="false">赏</button>
+    <div class="reward-content" hidden>
+      <span>Support</span><h2 id="reward-title">{theme.rewards.title}</h2><p>{theme.rewards.description}</p>
+      <div class="reward-methods">
+        {theme.rewards.methods.map((method) => (
+          <a href={method.href || method.image} target="_blank" rel="noreferrer"><img src={method.image} alt={`${method.label} 收款码`} loading="lazy" /><b>{method.label}</b></a>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+<script>
+  document.querySelectorAll<HTMLElement>(".reward-panel").forEach((panel) => {
+    const button = panel.querySelector<HTMLButtonElement>(".reward-toggle");
+    const content = panel.querySelector<HTMLElement>(".reward-content");
+    button?.addEventListener("click", () => {
+      if (!content) return;
+      const opened = content.hidden;
+      content.hidden = !opened;
+      button.setAttribute("aria-expanded", String(opened));
+    });
+  });
+</script>

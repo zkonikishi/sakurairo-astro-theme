@@ -1,0 +1,13 @@
+---
+import type { VideoEntry } from "../data/media";
+interface Props { items: VideoEntry[]; emptyText?: string }
+const { items, emptyText = "暂时没有内容。" } = Astro.props;
+---
+<div class="video-shelf">
+  {items.length ? items.map((item) => (
+    <article>
+      <div class="video-cover" style={item.cover ? `background-image:url('${item.cover}')` : undefined}><span>{item.category}</span></div>
+      <div><small>{item.creator}</small><h2>{item.url ? <a href={item.url} target="_blank" rel="noreferrer">{item.title}</a> : item.title}</h2><p>{item.category} · {item.duration}</p></div>
+    </article>
+  )) : <p class="empty-state">{emptyText}</p>}
+</div>

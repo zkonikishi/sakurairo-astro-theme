@@ -1,0 +1,114 @@
+---
+import { theme } from "../site.config";
+import SocialLinks from "./SocialLinks.astro";
+---
+
+<section
+  class:list={["centerbg", `cover-filter-${theme.hero.filter}`, { "cover-animated": theme.hero.coverAnimation }]}
+  style={`--cover:url('${theme.cover}');--cover-animation-time:${theme.hero.animationSeconds}s;${theme.hero.fullScreen ? "min-height:100svh" : ""}`}
+  data-covers={JSON.stringify(theme.hero.randomCovers)}
+  data-extract-color={theme.hero.extractThemeColor ? "true" : "false"}
+>
+  <div class="cover-shade"></div>
+  {
+    theme.hero.showWindowScene && (
+      <div class="window-scene" aria-hidden="true">
+        <div class="room-shadow"></div>
+        <div class="curtain curtain-left"></div>
+        <div class="curtain curtain-right"></div>
+        <div class="window-frame">
+          <div class="window-view">
+            <div class="sky-glow"></div>
+            <div class="far-hill hill-one"></div>
+            <div class="far-hill hill-two"></div>
+            <div class="sakura-tree">
+              <span class="trunk"></span>
+              <span class="crown crown-one"></span>
+              <span class="crown crown-two"></span>
+              <span class="crown crown-three"></span>
+            </div>
+            <div class="river"></div>
+            <div class="grass grass-left"></div>
+            <div class="grass grass-right"></div>
+          </div>
+          <div class="window-door left-door"></div>
+          <div class="window-door right-door"></div>
+          <div class="window-sill"></div>
+        </div>
+        <div class="desk-edge"></div>
+      </div>
+    )
+  }
+  <div class="focusinfo">
+    {
+      theme.useTextLogo ? (
+        <h1 class="text-logo" data-text={theme.textLogo}>{theme.textLogo}</h1>
+      ) : (
+        <img class="avatar" src={theme.avatar} alt="avatar" />
+      )
+    }
+    <div class="header-info">
+      <div class="typed-line">
+        <span class="quote">“</span>
+        <span class="typed" data-lines={JSON.stringify(theme.typed)}>正在写下新的句子…</span>
+        <span class="quote">”</span>
+      </div>
+      <p>{theme.signature}</p>
+    </div>
+    <SocialLinks items={theme.social} variant="hero" />
+  </div>
+  {theme.hero.downArrow && <a class:list={["headertop-down", { "hide-on-mobile": !theme.hero.downArrowOnMobile }]} href="#content" aria-label="向下滚动">⌄</a>}
+  {theme.hero.waves && <div class="banner-wave wave-one"></div>}
+  {theme.hero.waves && <div class="banner-wave wave-two"></div>}
+</section>
+
+<script>
+  const hero = document.querySelector<HTMLElement>(".centerbg");
+  if (hero) {
+    const covers = JSON.parse(hero.dataset.covers || "[]");
+    const selected = covers.length ? covers[Math.floor(Math.random() * covers.length)] : "";
+    if (selected) hero.style.setProperty("--cover", `url('${selected}')`);
+    if (hero.dataset.extractColor === "true") {
+      const source = selected || getComputedStyle(hero).backgroundImage.match(/url\(["']?(.*?)["']?\)/)?.[1];
+      if (source) {
+        const image = new Image();
+        image.crossOrigin = "anonymous";
+        image.onload = () => {
+          const canvas = document.createElement("canvas"); canvas.width = canvas.height = 24;
+          const context = canvas.getContext("2d", { willReadFrequently: true }); if (!context) return;
+          context.drawImage(image, 0, 0, 24, 24);
+          const data = context.getImageData(0, 0, 24, 24).data;
+          let red = 0, green = 0, blue = 0, samples = 0;
+          for (let index = 0; index < data.length; index += 32) { red += data[index]; green += data[index + 1]; blue += data[index + 2]; samples++; }
+          const rgb = `${Math.round(red / samples)},${Math.round(green / samples)},${Math.round(blue / samples)}`;
+          document.body.style.setProperty("--theme-rgb", rgb); document.body.style.setProperty("--theme", `rgb(${rgb})`);
+        };
+        image.src = source;
+      }
+    }
+  }
+
+  const target = document.querySelector(".typed") as HTMLElement | null;
+  if (target) {
+    const lines = JSON.parse(target.dataset.lines || "[]");
+    let row = 0;
+    let col = 0;
+    let back = false;
+    const tick = () => {
+      const text = lines[row] || "";
+      target.textContent = text.slice(0, col);
+      if (!back && col < text.length) col++;
+      else if (!back) {
+        back = true;
+        setTimeout(tick, 1600);
+        return;
+      } else if (col > 0) col--;
+      else {
+        back = false;
+        row = (row + 1) % lines.length;
+      }
+      setTimeout(tick, back ? 45 : 95);
+    };
+    tick();
+  }
+</script>

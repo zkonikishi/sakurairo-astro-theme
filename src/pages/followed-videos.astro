@@ -1,0 +1,9 @@
+---
+import ContentLayout from "../layouts/ContentLayout.astro";
+import VideoShelf from "../components/VideoShelf.astro";
+import { followedVideos } from "../data/media";
+---
+<ContentLayout title="关注视频" description="Sakurairo 关注视频页面的 Astro 等价实现">
+  <section class="sakurairo-user-panel"><div><span>Followed Videos</span><h2>最近关注</h2><p>对应上游关注视频模板，数据层保持独立，可接静态 JSON 或构建期数据源。</p></div><div class="panel-stats"><b><span>{followedVideos.length}</span>更新</b><b><span>{new Set(followedVideos.map((item) => item.creator)).size}</span>作者</b></div></section>
+  <VideoShelf items={followedVideos} />
+</ContentLayout>

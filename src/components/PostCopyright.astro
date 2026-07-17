@@ -1,0 +1,35 @@
+---
+import { theme } from "../site.config";
+
+interface Props {
+  title: string;
+  author: string;
+  category: string;
+  tags: string[];
+  date: Date;
+}
+
+const { title, author, category, tags, date } = Astro.props;
+---
+
+<footer class="post-footer sakurairo-article-function">
+  <a class="post-license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans" target="_blank" rel="nofollow">
+    <span>CC</span>
+    <span>BY</span>
+    <span>NC</span>
+    <span>SA</span>
+  </a>
+  <div class="info" itemprop="author" itemscope itemtype="https://schema.org/Person">
+    <img class="profile-avatar" src={theme.avatar} itemprop="image" alt={author} height="36" width="36" />
+  </div>
+  <div class="meta">
+    <b>{author}</b>
+    <span>{title}</span>
+  </div>
+  <div class="desc">这篇文章使用 {theme.defaultLicense} 协议。转载时请保留作者与来源链接。</div>
+  <div class="post-modified-time">最后更新于 {date.toLocaleDateString("zh-CN")}</div>
+  <div class="post-tags">
+    <span>{category}</span>
+    {tags.map((tag) => <a href={`/tags/${encodeURIComponent(tag)}`}>#{tag}</a>)}
+  </div>
+</footer>
