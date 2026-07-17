@@ -1,5 +1,6 @@
 ---
 import ContentLayout from "../layouts/ContentLayout.astro";
+import { withBase } from "../utils/urls";
 
 const links = [
   {
@@ -16,7 +17,7 @@ const links = [
   },
   {
     title: "AMOEI",
-    url: "/",
+    url: withBase("/"),
     description: "站点主人与主题迁移记录",
     avatar: "M",
   },

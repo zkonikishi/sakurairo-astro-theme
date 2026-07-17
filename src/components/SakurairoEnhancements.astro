@@ -1,5 +1,6 @@
 ---
 import { theme } from "../site.config";
+import { withBase } from "../utils/urls";
 ---
 
 {theme.features.loadingScreen && (
@@ -17,7 +18,7 @@ import { theme } from "../site.config";
     {theme.features.floatingTools && (
       <>
         <button type="button" class="float-tool theme-tool" aria-label="切换深浅主题">◐</button>
-        <a class="float-tool archive-tool" href="/archive" aria-label="查看归档">☷</a>
+        <a class="float-tool archive-tool" href={withBase("/archive")} aria-label="查看归档">☷</a>
       </>
     )}
     {theme.features.backToTop && <button type="button" class="float-tool back-top" aria-label="返回顶部">↑</button>}

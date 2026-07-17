@@ -2,6 +2,7 @@
 import { getCollection } from "astro:content";
 import ContentLayout from "../../layouts/ContentLayout.astro";
 import PostCard from "../../components/PostCard.astro";
+import { withBase } from "../../utils/urls";
 
 export async function getStaticPaths() {
   const posts = await getCollection("blog", ({ data }) => !data.draft);
@@ -19,5 +20,5 @@ const { tag, posts, notes } = Astro.props;
   <div class="post-list">
     {posts.map((post: any, index: number) => <PostCard post={post} index={index} />)}
   </div>
-  {notes.length > 0 && <section class="tagged-shuoshuo"><h2>相关说说</h2>{notes.map((note: any) => <a href="/shuoshuo"><time>{note.data.date.toLocaleDateString("zh-CN")}</time><p>{note.body}</p></a>)}</section>}
+  {notes.length > 0 && <section class="tagged-shuoshuo"><h2>相关说说</h2>{notes.map((note: any) => <a href={withBase("/shuoshuo")}><time>{note.data.date.toLocaleDateString("zh-CN")}</time><p>{note.body}</p></a>)}</section>}
 </ContentLayout>

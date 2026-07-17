@@ -1,5 +1,6 @@
 ---
 import { theme } from "../site.config";
+import { withBase } from "../utils/urls";
 
 interface Props {
   title: string;
@@ -30,6 +31,6 @@ const { title, author, category, tags, date } = Astro.props;
   <div class="post-modified-time">最后更新于 {date.toLocaleDateString("zh-CN")}</div>
   <div class="post-tags">
     <span>{category}</span>
-    {tags.map((tag) => <a href={`/tags/${encodeURIComponent(tag)}`}>#{tag}</a>)}
+    {tags.map((tag) => <a href={withBase(`/tags/${encodeURIComponent(tag)}`)}>#{tag}</a>)}
   </div>
 </footer>

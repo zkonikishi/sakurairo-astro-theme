@@ -2,6 +2,7 @@
 import { getCollection } from "astro:content";
 import ContentLayout from "../../layouts/ContentLayout.astro";
 import PostCard from "../../components/PostCard.astro";
+import { withBase } from "../../utils/urls";
 
 export async function getStaticPaths() {
   const posts = await getCollection("blog", ({ data }) => !data.draft);
@@ -16,7 +17,7 @@ const { author, posts } = Astro.props;
 
 <ContentLayout title={`作者：${author}`}>
   <div class="author-card">
-    <img src="/favicon.svg" alt="" />
+    <img src={withBase("/favicon.svg")} alt="" />
     <div>
       <h2>{author}</h2>
       <p>共发布 {posts.length} 篇文章</p>

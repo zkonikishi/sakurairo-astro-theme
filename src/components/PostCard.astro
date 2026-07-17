@@ -1,5 +1,6 @@
 ---
 import { theme } from "../site.config";
+import { withBase } from "../utils/urls";
 
 interface Props {
   post: any;
@@ -8,7 +9,7 @@ interface Props {
 
 const { post, index = 0 } = Astro.props;
 const data = post.data;
-const href = `/posts/${post.id.replace(/\.(md|mdx)$/, "")}`;
+const href = withBase(`/posts/${post.id.replace(/\.(md|mdx)$/, "")}`);
 const direction = theme.cardStyle === "alternate" ? (index % 2 ? "right" : "left") : theme.cardStyle === "image-right" ? "right" : "left";
 ---
 
@@ -23,7 +24,7 @@ const direction = theme.cardStyle === "alternate" ? (index % 2 ? "right" : "left
     <p class="post-meta">
       <time datetime={data.date.toISOString()}>{data.date.toLocaleDateString("zh-CN")}</time>
       <span>{data.author}</span>
-      <a href={`/categories/${encodeURIComponent(data.category)}`}>{data.category}</a>
+      <a href={withBase(`/categories/${encodeURIComponent(data.category)}`)}>{data.category}</a>
     </p>
     <h2><a href={href}>{data.title}</a></h2>
     <p>{data.description}</p>
@@ -32,7 +33,7 @@ const direction = theme.cardStyle === "alternate" ? (index % 2 ? "right" : "left
       <span>评论 · 预留</span>
     </div>
     <div class="post-bottom">
-      <div>{data.tags.map((tag: string) => <a href={`/tags/${encodeURIComponent(tag)}`}>#{tag}</a>)}</div>
+      <div>{data.tags.map((tag: string) => <a href={withBase(`/tags/${encodeURIComponent(tag)}`)}>#{tag}</a>)}</div>
       <a class="read-more" href={href}>阅读全文 →</a>
     </div>
   </div>

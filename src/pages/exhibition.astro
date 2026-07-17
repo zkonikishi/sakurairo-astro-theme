@@ -1,13 +1,14 @@
 ---
 import ContentLayout from "../layouts/ContentLayout.astro";
+import { withBase } from "../utils/urls";
 
 const items = [
-  { title: "封面视觉", image: "/sakurairo-river.png", description: "首页全屏封面与波浪层。" },
-  { title: "文章卡片", image: "/sakurairo-river.png", description: "交错图文、分类、标签与阅读入口。" },
-  { title: "归档时间线", image: "/sakurairo-river.png", description: "按年份整理的文章流。" },
-  { title: "友链页面", image: "/sakurairo-river.png", description: "为朋友保留的小卡片。" },
-  { title: "追番入口", image: "/sakurairo-river.png", description: "Bangumi / Bilibili / MyAnimeList 预留。" },
-  { title: "静态移植", image: "/sakurairo-river.png", description: "WordPress 动态能力的 Astro 表达。" },
+  { title: "封面视觉", image: withBase("/sakurairo-river.png"), description: "首页全屏封面与波浪层。" },
+  { title: "文章卡片", image: withBase("/sakurairo-river.png"), description: "交错图文、分类、标签与阅读入口。" },
+  { title: "归档时间线", image: withBase("/sakurairo-river.png"), description: "按年份整理的文章流。" },
+  { title: "友链页面", image: withBase("/sakurairo-river.png"), description: "为朋友保留的小卡片。" },
+  { title: "追番入口", image: withBase("/sakurairo-river.png"), description: "Bangumi / Bilibili / MyAnimeList 预留。" },
+  { title: "静态移植", image: withBase("/sakurairo-river.png"), description: "WordPress 动态能力的 Astro 表达。" },
 ];
 ---
 

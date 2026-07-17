@@ -965,7 +965,7 @@
   min-height: 360px;
   padding: 105px 24px 70px;
   color: white;
-  background-image: linear-gradient(rgba(17, 24, 32, 0.28), rgba(17, 24, 32, 0.48)), var(--page-cover, url("/sakurairo-river.png"));
+  background-image: linear-gradient(rgba(17, 24, 32, 0.28), rgba(17, 24, 32, 0.48)), var(--page-cover, var(--site-cover));
   background-position: center;
   background-size: cover;
   text-align: center;
@@ -2225,7 +2225,7 @@
   min-height: 100svh;
   padding: 40px;
   color: white;
-  background: linear-gradient(rgba(14, 19, 28, 0.2), rgba(14, 19, 28, 0.48)), url("/sakurairo-river.png") center / cover;
+  background: linear-gradient(rgba(14, 19, 28, 0.2), rgba(14, 19, 28, 0.48)), var(--site-cover) center / cover;
   text-align: center;
 }
 

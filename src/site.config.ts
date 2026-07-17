@@ -1,13 +1,15 @@
+import { withBase } from "./utils/urls";
+
 export const theme = {
   title: "Sakurairo",
   subtitle: "樱花庄的白猫",
   description: "A colorful, friendly and feature-rich Astro theme.",
   language: "zh-CN",
-  cover: "/sakurairo-river.png",
-  avatar: "/favicon.svg",
+  cover: withBase("/sakurairo-river.png"),
+  avatar: withBase("/favicon.svg"),
   seo: {
     siteUrl: import.meta.env.PUBLIC_SITE_URL || "https://example.com",
-    defaultImage: "/sakurairo-river.png",
+    defaultImage: withBase("/sakurairo-river.png"),
     twitterCard: "summary_large_image" as "summary" | "summary_large_image",
     robots: "index, follow",
     alternates: [] as { language: string; url: string }[],
@@ -82,9 +84,9 @@ export const theme = {
   capsules: {
     enabled: true,
     items: [
-      { label: "文章", value: "静态内容", href: "/archive" },
-      { label: "主题", value: "Astro 移植", href: "/theme-options" },
-      { label: "状态", value: "持续迁移", href: "/migration-status" },
+      { label: "文章", value: "静态内容", href: withBase("/archive") },
+      { label: "主题", value: "Astro 移植", href: withBase("/theme-options") },
+      { label: "状态", value: "持续迁移", href: withBase("/migration-status") },
     ],
   },
   homeShuoshuo: { enabled: true, limit: 3 },
@@ -138,8 +140,8 @@ export const theme = {
     fixed: true,
     volume: 0.72,
     tracks: [
-      { title: "A quiet spring window", artist: "Static Preview", src: "", cover: "/favicon.svg" },
-      { title: "Sakura river after rain", artist: "Sakurairo", src: "", cover: "/favicon.svg" },
+      { title: "A quiet spring window", artist: "Static Preview", src: "", cover: withBase("/favicon.svg") },
+      { title: "Sakura river after rain", artist: "Sakurairo", src: "", cover: withBase("/favicon.svg") },
     ],
     meting: {
       server: "netease" as "netease" | "tencent" | "kugou",
@@ -158,20 +160,20 @@ export const theme = {
 
   social: [
     { label: "Sakurairo on GitHub", href: "https://github.com/mirai-mamori/Sakurairo", icon: "github" },
-    { label: "RSS", href: "/rss.xml", icon: "rss" },
+    { label: "RSS", href: withBase("/rss.xml"), icon: "rss" },
   ],
 
   nav: [
-    { label: "首页", href: "/" },
-    { label: "博客", href: "/blog" },
-    { label: "说说", href: "/shuoshuo" },
-    { label: "归档", href: "/archive" },
-    { label: "分类", href: "/categories" },
-    { label: "标签", href: "/tags" },
-    { label: "友链", href: "/links" },
-    { label: "展示", href: "/exhibition" },
-    { label: "主题", href: "/theme-options" },
-    { label: "状态", href: "/migration-status" },
+    { label: "首页", href: withBase("/") },
+    { label: "博客", href: withBase("/blog") },
+    { label: "说说", href: withBase("/shuoshuo") },
+    { label: "归档", href: withBase("/archive") },
+    { label: "分类", href: withBase("/categories") },
+    { label: "标签", href: withBase("/tags") },
+    { label: "友链", href: withBase("/links") },
+    { label: "展示", href: withBase("/exhibition") },
+    { label: "主题", href: withBase("/theme-options") },
+    { label: "状态", href: withBase("/migration-status") },
   ],
 
   footer: {

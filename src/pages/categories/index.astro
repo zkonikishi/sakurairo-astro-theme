@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import ContentLayout from "../../layouts/ContentLayout.astro";
+import { withBase } from "../../utils/urls";
 
 const posts = await getCollection("blog", ({ data }) => !data.draft);
 const counts = posts.reduce((map, post) => {
@@ -12,7 +13,7 @@ const counts = posts.reduce((map, post) => {
 <ContentLayout title="文章分类">
   <div class="taxonomy-cloud">
     {[...counts].map(([name, count]) => (
-      <a href={`/categories/${encodeURIComponent(name)}`}>
+      <a href={withBase(`/categories/${encodeURIComponent(name)}`)}>
         <b>{name}</b>
         <span>{count}</span>
       </a>

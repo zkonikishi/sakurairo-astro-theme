@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { withBase } from "../utils/urls";
 ---
 
 <BaseLayout title="404 · Sakurairo">
@@ -7,6 +8,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     <b>404</b>
     <h1>页面被樱花吹走了</h1>
     <p>这里什么也没有，回到首页继续看看吧。</p>
-    <a href="/">返回首页</a>
+    <a href={withBase("/")}>返回首页</a>
   </main>
 </BaseLayout>

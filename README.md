@@ -4,6 +4,8 @@ An Astro migration of the Sakurairo WordPress theme.
 
 Repository: [github.com/zkonikishi/sakurairo-astro-theme](https://github.com/zkonikishi/sakurairo-astro-theme)
 
+Live demo: [zkonikishi.github.io/sakurairo-astro-theme](https://zkonikishi.github.io/sakurairo-astro-theme/)
+
 > Version 1.0 is a reusable Astro example theme, not a personal production website. It credits and follows the GPL-2.0 license of the upstream [Sakurairo](https://github.com/mirai-mamori/Sakurairo) project.
 
 This project keeps the recognizable Sakurairo structure while moving the site to static-first Astro pages:

@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import ContentLayout from "../../layouts/ContentLayout.astro";
+import { withBase } from "../../utils/urls";
 
 const posts = await getCollection("blog", ({ data }) => !data.draft);
 const notes = await getCollection("shuoshuo", ({ data }) => !data.draft);
@@ -16,7 +17,7 @@ const counts = [...posts.flatMap((post) => post.data.tags), ...notes.flatMap((no
     {[...counts].map(([name, count], index) => (
       <a
         style={`--size:${1 + Math.min(count, 5) * 0.13}rem;--h:${(index * 47) % 360}`}
-        href={`/tags/${encodeURIComponent(name)}`}
+        href={withBase(`/tags/${encodeURIComponent(name)}`)}
       >
         {name}
       </a>

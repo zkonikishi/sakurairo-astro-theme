@@ -1,5 +1,6 @@
 import { getCollection } from "astro:content";
 import { theme } from "../site.config";
+import { withBase } from "../utils/urls";
 
 const escapeXml = (value: string) =>
   value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
@@ -52,7 +53,7 @@ export async function GET() {
   const urls = [...datedEntries]
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([path, date]) => {
-      const loc = `${siteUrl}${path}`;
+      const loc = `${siteUrl}${withBase(path)}`;
       const lastmod = date ? `<lastmod>${date.toISOString()}</lastmod>` : "";
       return `<url><loc>${escapeXml(loc)}</loc>${lastmod}</url>`;
     })

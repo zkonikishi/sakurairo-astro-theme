@@ -10,7 +10,7 @@ This project is prepared to be published as a public GitHub example repository b
 4. Add the repository URL and a screenshot to the README after the first push.
 5. Keep the repository description focused on the Astro migration and credit the upstream Sakurairo project.
 
-The workflow only verifies the static build. It does not deploy anywhere and does not need credentials.
+The workflow verifies the static build and deploys the `main` branch to GitHub Pages using GitHub's short-lived deployment identity. It does not need repository secrets.
 
 ## Demo URL
 
@@ -18,9 +18,9 @@ Set `PUBLIC_SITE_URL` to the final public URL in the selected hosting platform. 
 
 The default is `https://example.com`, which is intentionally non-personal and safe for forks. Do not replace it with a maintainer's personal domain in the reusable branch.
 
-## GitHub Pages note
+## GitHub Pages
 
-GitHub Pages project sites normally live below `/<repository-name>/`. This theme currently uses root-relative page and asset paths, which are ideal for a custom domain or root deployment. A repository-subpath deployment should only be enabled after the route and asset base path is selected and tested.
+GitHub Pages project sites live below `/<repository-name>/`. Set `PUBLIC_SITE_URL` to the GitHub Pages origin and `PUBLIC_BASE_PATH` to the repository path. The included workflow uses `https://zkonikishi.github.io` and `/sakurairo-astro-theme`; forks should replace those two values.
 
 ## Later production hosting
 

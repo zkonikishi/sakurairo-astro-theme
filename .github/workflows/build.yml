@@ -1,4 +1,4 @@
-name: Build example site
+name: Build and deploy example site
 
 on:
   push:
@@ -8,6 +8,12 @@ on:
 
 permissions:
   contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -31,7 +37,28 @@ jobs:
       - name: Build Astro example
         run: pnpm run build
         env:
-          PUBLIC_SITE_URL: https://example.com
+          PUBLIC_SITE_URL: https://zkonikishi.github.io
+          PUBLIC_BASE_PATH: /sakurairo-astro-theme
 
       - name: Validate generated routes and assets
         run: pnpm run validate
+        env:
+          PUBLIC_BASE_PATH: /sakurairo-astro-theme
+
+      - name: Upload GitHub Pages artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

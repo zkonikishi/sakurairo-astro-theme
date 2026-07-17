@@ -1,13 +1,14 @@
 ---
 import { getCollection } from "astro:content";
 import ContentLayout from "../layouts/ContentLayout.astro";
+import { withBase } from "../utils/urls";
 
 const items = (await getCollection("blog", ({ data }) => !data.draft)).map((post) => ({
   title: post.data.title,
   description: post.data.description,
   tags: post.data.tags,
   category: post.data.category,
-  href: `/posts/${post.id.replace(/\.(md|mdx)$/, "")}`,
+  href: withBase(`/posts/${post.id.replace(/\.(md|mdx)$/, "")}`),
   type: "文章",
 }));
 ---

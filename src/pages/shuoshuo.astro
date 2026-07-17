@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
 import ContentLayout from "../layouts/ContentLayout.astro";
+import { withBase } from "../utils/urls";
 
 const notes = (await getCollection("shuoshuo", ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
@@ -17,7 +18,7 @@ const rendered = await Promise.all(notes.map(async (note) => ({ note, Content: (
           <span>{note.data.mood}</span>
           <Content />
           <footer>
-            {note.data.tags.map((tag) => <a href={`/tags/${encodeURIComponent(tag)}`}>#{tag}</a>)}
+            {note.data.tags.map((tag) => <a href={withBase(`/tags/${encodeURIComponent(tag)}`)}>#{tag}</a>)}
             {note.data.link && <a href={note.data.link}>相关链接</a>}
           </footer>
         </div>
