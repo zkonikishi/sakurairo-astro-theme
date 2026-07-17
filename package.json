@@ -5,6 +5,14 @@
   "version": "1.0.0",
   "private": false,
   "license": "GPL-2.0-only",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zkonikishi/sakurairo-astro-theme.git"
+  },
+  "bugs": {
+    "url": "https://github.com/zkonikishi/sakurairo-astro-theme/issues"
+  },
+  "homepage": "https://github.com/zkonikishi/sakurairo-astro-theme#readme",
   "packageManager": "pnpm@10.13.1",
   "engines": {
     "node": ">=22.12.0"
