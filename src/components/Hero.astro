@@ -10,35 +10,6 @@ import SocialLinks from "./SocialLinks.astro";
   data-extract-color={theme.hero.extractThemeColor ? "true" : "false"}
 >
   <div class="cover-shade"></div>
-  {
-    theme.hero.showWindowScene && (
-      <div class="window-scene" aria-hidden="true">
-        <div class="room-shadow"></div>
-        <div class="curtain curtain-left"></div>
-        <div class="curtain curtain-right"></div>
-        <div class="window-frame">
-          <div class="window-view">
-            <div class="sky-glow"></div>
-            <div class="far-hill hill-one"></div>
-            <div class="far-hill hill-two"></div>
-            <div class="sakura-tree">
-              <span class="trunk"></span>
-              <span class="crown crown-one"></span>
-              <span class="crown crown-two"></span>
-              <span class="crown crown-three"></span>
-            </div>
-            <div class="river"></div>
-            <div class="grass grass-left"></div>
-            <div class="grass grass-right"></div>
-          </div>
-          <div class="window-door left-door"></div>
-          <div class="window-door right-door"></div>
-          <div class="window-sill"></div>
-        </div>
-        <div class="desk-edge"></div>
-      </div>
-    )
-  }
   <div class="focusinfo">
     {
       theme.useTextLogo ? (

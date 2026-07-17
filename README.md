@@ -16,8 +16,6 @@ This project keeps the recognizable Sakurairo structure while moving the site to
 - Short notes from `src/content/shuoshuo`.
 - Markdown pages from `src/content/pages`.
 - Archive, category, tag, author, links, exhibition, search, Bangumi and Steam routes.
-- Theme option reference page at `/theme-options`.
-- Migration status page at `/migration-status`.
 - RSS feed at `/rss.xml`.
 - SEO metadata, Open Graph tags, Twitter Card tags, `robots.txt` and `sitemap.xml`.
 - Article function footer with license, author, update date, tags and comment extension slot.
@@ -81,15 +79,11 @@ featured: true
 This is a direct Astro theme migration inspired by `mirai-mamori/Sakurairo`.
 WordPress-only runtime integrations are represented by static-friendly Astro equivalents: typed media data, configurable comment providers and native or Meting/APlayer music adapters.
 
-The custom window scene from earlier experiments is kept behind `showWindowScene` in `src/site.config.ts`, but it is disabled by default so the homepage stays closer to Sakurairo's original full-screen cover.
-
 See `docs/sakurairo-config-map.md` for the current option mapping between Sakurairo WordPress options and this Astro port.
 
 See `docs/publishing.md` for the public-repository checklist, build workflow and hosting notes.
 
-The `/theme-options` page renders the most important settings from `src/site.config.ts`, including global feature flags, homepage cover options, post layout, comments, music and sakura effects.
-
-The `/migration-status` page and `docs/full-migration-audit.md` record the completed migration scope and its intentional WordPress/PHP boundaries.
+`docs/full-migration-audit.md` records the completed migration scope and its intentional WordPress/PHP boundaries.
 
 SEO defaults live in `src/site.config.ts` under `theme.seo`. This repository is configured as a reusable example site: set `PUBLIC_SITE_URL` to the final GitHub Pages or hosted URL when publishing. Without it, generated metadata uses `https://example.com` and does not claim a personal production domain.
 

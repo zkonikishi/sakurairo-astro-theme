@@ -5,11 +5,12 @@ export const theme = {
   subtitle: "樱花庄的白猫",
   description: "A colorful, friendly and feature-rich Astro theme.",
   language: "zh-CN",
-  cover: withBase("/sakurairo-river.png"),
-  avatar: withBase("/favicon.svg"),
+  cover: "https://api.fuukei.org/random-img/default/pc.php",
+  avatar: "https://s.nmxc.ltd/sakurairo_vision/@3.0/series/avatar.webp",
+  favicon: "https://s.nmxc.ltd/sakurairo_vision/@3.0/basic/favicon.ico",
   seo: {
     siteUrl: import.meta.env.PUBLIC_SITE_URL || "https://example.com",
-    defaultImage: withBase("/sakurairo-river.png"),
+    defaultImage: "https://api.fuukei.org/random-img/default/pc.php",
     twitterCard: "summary_large_image" as "summary" | "summary_large_image",
     robots: "index, follow",
     alternates: [] as { language: string; url: string }[],
@@ -34,7 +35,7 @@ export const theme = {
     postTitleSize: 25,
   },
   textLogo: "Sakurairo",
-  useTextLogo: true,
+  useTextLogo: false,
   signature: "Hi, Mashiro?",
   typed: ["念念不忘，必有回响。", "昨日种种，皆成今我。", "愿你有一天能和最重要的人重逢。"],
 
@@ -61,12 +62,11 @@ export const theme = {
   hero: {
     enabled: true,
     fullScreen: true,
-    showWindowScene: false,
-    waves: true,
+    waves: false,
     downArrow: true,
-    downArrowOnMobile: true,
+    downArrowOnMobile: false,
     coverAnimation: true,
-    animationSeconds: 1.1,
+    animationSeconds: 2,
     randomCovers: [] as string[],
     extractThemeColor: false,
     filter: "none" as "none" | "dim" | "dot" | "grid",
@@ -85,8 +85,8 @@ export const theme = {
     enabled: true,
     items: [
       { label: "文章", value: "静态内容", href: withBase("/archive") },
-      { label: "主题", value: "Astro 移植", href: withBase("/theme-options") },
-      { label: "状态", value: "持续迁移", href: withBase("/migration-status") },
+      { label: "分类", value: "内容索引", href: withBase("/categories") },
+      { label: "标签", value: "主题索引", href: withBase("/tags") },
     ],
   },
   homeShuoshuo: { enabled: true, limit: 3 },
@@ -140,8 +140,8 @@ export const theme = {
     fixed: true,
     volume: 0.72,
     tracks: [
-      { title: "A quiet spring window", artist: "Static Preview", src: "", cover: withBase("/favicon.svg") },
-      { title: "Sakura river after rain", artist: "Sakurairo", src: "", cover: withBase("/favicon.svg") },
+      { title: "A quiet spring window", artist: "Static Preview", src: "", cover: "https://s.nmxc.ltd/sakurairo_vision/@3.0/series/avatar.webp" },
+      { title: "Sakura river after rain", artist: "Sakurairo", src: "", cover: "https://s.nmxc.ltd/sakurairo_vision/@3.0/series/avatar.webp" },
     ],
     meting: {
       server: "netease" as "netease" | "tencent" | "kugou",
@@ -172,8 +172,7 @@ export const theme = {
     { label: "标签", href: withBase("/tags") },
     { label: "友链", href: withBase("/links") },
     { label: "展示", href: withBase("/exhibition") },
-    { label: "主题", href: withBase("/theme-options") },
-    { label: "状态", href: withBase("/migration-status") },
+    { label: "关于", href: withBase("/pages/about") },
   ],
 
   footer: {

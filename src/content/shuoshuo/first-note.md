@@ -1,8 +1,8 @@
 ---
 title: 第一条说说
-date: 2026-07-17
-mood: 迁移
-tags: [Astro, Sakurairo]
+date: 2026-04-06
+mood: 日常
+tags: [春日, 随笔]
 ---
 
-把 WordPress 主题里的轻量短文拆成 Astro content collection，感觉像是把纸条重新夹回书页里。
+风把几片花瓣送到窗台，今天也适合写下一点轻松的文字。

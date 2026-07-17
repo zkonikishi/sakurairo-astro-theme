@@ -9,7 +9,7 @@ const notes = (await getCollection("shuoshuo", ({ data }) => !data.draft)).sort(
 const rendered = await Promise.all(notes.map(async (note) => ({ note, Content: (await render(note)).Content })));
 ---
 
-<ContentLayout title="说说" description="一些轻量的短句、状态和迁移记录">
+<ContentLayout title="说说" description="一些轻量的短句与日常状态">
   <div class="shuoshuo-timeline">
     {rendered.map(({ note, Content }) => (
       <article>

@@ -53,7 +53,7 @@ This audit defines “complete migration” for the public Astro example. It cov
 - [x] SEO, canonical, Open Graph, Twitter Card, RSS, robots and sitemap.
 - [x] Error page, responsive layout, keyboard controls and reduced-motion baseline.
 - [x] GPL-2.0 attribution, example environment and GitHub build workflow.
-- [x] Complete theme option reference generated from the final configuration.
+- [x] Theme option mapping documented against the final Astro configuration.
 - [x] Automated route/link validation.
 - [x] Final visual QA on desktop and mobile for home, article and media routes.
 - [x] GitHub release documentation and version 1.0 readiness review.

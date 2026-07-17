@@ -3,7 +3,7 @@ import ContentLayout from "../layouts/ContentLayout.astro";
 import VideoShelf from "../components/VideoShelf.astro";
 import { favoriteVideos } from "../data/media";
 ---
-<ContentLayout title="Bilibili 收藏" description="Sakurairo Bilibili 收藏夹页面的 Astro 等价实现">
+<ContentLayout title="Bilibili 收藏" description="Sakurairo Bilibili 收藏夹页面">
   <section class="sakurairo-user-panel"><div><span>Bilibili Favorites</span><h2>收藏夹</h2><p>示例数据可替换为构建期导出的公开收藏数据，无需在浏览器暴露凭据。</p></div><div class="panel-stats"><b><span>{favoriteVideos.length}</span>视频</b><b><span>{new Set(favoriteVideos.map((item) => item.category)).size}</span>分类</b></div></section>
   <VideoShelf items={favoriteVideos} />
 </ContentLayout>

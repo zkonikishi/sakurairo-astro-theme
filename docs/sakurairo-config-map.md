@@ -38,9 +38,6 @@ This file tracks how common Sakurairo WordPress options map into the Astro port.
 | Sakura effect | frontend sakura animation | `theme.features.sakura`, `theme.effects.sakura`, `Petals.astro` | Configurable |
 | Music player | APlayer / Meting options | `theme.features.music`, `theme.music`, `MusicPlayer.astro` | Functional adapters |
 | License | article license options | `theme.defaultLicense` | Migrated |
-| Optional window scene | Astro-only experiment | `theme.hero.showWindowScene` | Disabled by default |
-| Theme option reference | Astro theme documentation | `/theme-options` | Added |
-| Migration status | migration tracking | `/migration-status`, `docs/theme-migration-checklist.md` | Added |
 
 ## Notes
 

@@ -16,7 +16,6 @@ This checklist tracks the current state of the Sakurairo-to-Astro migration.
 - Article metadata panel, table of contents, copyright block, comment adapters and previous / next cards.
 - Sakura canvas effect, loading screen, back-to-top and floating tools.
 - Config-driven feature flags in `src/site.config.ts`.
-- Theme options reference page at `/theme-options`.
 - Mobile navigation, search, post cards, article page and player refinements.
 
 ## Static-site adapters
@@ -34,5 +33,4 @@ This checklist tracks the current state of the Sakurairo-to-Astro migration.
 ## Out of scope for now
 
 - Plugin and resource-pack pages.
-- Minecraft server files, Java plugins, server jars or event configuration.
 - Cloudflare deployment, unless explicitly requested.
